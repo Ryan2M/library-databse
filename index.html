@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body { background-color: #e6f7ff; font-family: Arial, Helvetica, sans-serif; }
+        .container { max-width: 480px; margin: 32px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h1 { text-align: center; color: #05445E; }
+        label { display:block; margin-top: 12px; font-weight:600; }
+        input[type="text"], input[type="email"], input[type="password"], input[type="date"], select { width:100%; padding:8px 10px; margin-top:6px; border:1px solid #cfd8dc; border-radius:4px; box-sizing:border-box; }
+        .row { display:flex; gap:10px; }
+        .row > div { flex:1; }
+        .gender { display:flex; gap:12px; align-items:center; margin-top:6px; }
+        .actions { margin-top:16px; text-align:center; }
+        button { background:#0284C7; color:#fff; border:none; padding:10px 18px; border-radius:6px; cursor:pointer; }
+        .note { font-size:0.9rem; color:#555; margin-top:8px; }
+        .msg { padding:8px 12px; border-radius:6px; margin-bottom:12px; }
+        .success { background:#e6fffa; border:1px solid #b7f0df; color:#064e3b; }
+        .error { background:#fff1f2; border:1px solid #fecaca; color:#7f1d1d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Registration</h1>
+
+    <!-- Simple messages from index.php appear when redirected back with ?msg=...&type=success|error -->
+        <div id="serverMsg"></div>
+
+        <form id="regForm" action="index.php" method="post" novalidate>
+            <label for="username">Username</label>
+            <input id="username" name="Username" type="text" required minlength="2" maxlength="100" placeholder="jane_doe">
+
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" required placeholder="you@example.com">
+
+            <label for="password">Password</label>
+            <input id="password" name="Password" type="password" required minlength="8" placeholder="At least 8 characters">
+
+            <label for="role">Role</label>
+            <select id="role" name="Role" required>
+                <option value="Librarian">User</option>
+                <option value="admin">Admin</option>
+            </select>
+
+            <div class="row">
+                <div>
+                    <label for="datecreated">Date Created</label>
+                    <input id="datecreated" name="DateCreated" type="date" required>
+                </div>
+                <div>
+                    <!-- placeholder for future fields -->
+                    <label for="extra">Extra (optional)</label>
+                    <input id="extra" name="extra" type="text" placeholder="Optional">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Register</button>
+            </div>
+        </form>
+    <p class="note">This form posts to <code>index.php</code>. Use XAMPP/Apache to serve the files (place them in the htdocs folder).</p>
+    </div>
+
+    <script>
+        // Set registration date default to today
+        (function(){
+            const reg = document.getElementById('reg_date');
+            const today = new Date().toISOString().slice(0,10);
+            reg.value = today;
+        })();
+
+        // Show server message (if redirected back with query params)
+        (function(){
+            const params = new URLSearchParams(window.location.search);
+            const msg = params.get('msg');
+            const type = params.get('type');
+            if(msg){
+                const div = document.getElementById('serverMsg');
+                const el = document.createElement('div');
+                el.className = 'msg ' + (type === 'success' ? 'success' : 'error');
+                el.textContent = decodeURIComponent(msg);
+                div.appendChild(el);
+            }
+        })();
+    </script>
+
+</body>
+</html>
